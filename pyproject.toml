@@ -1,0 +1,35 @@
+[project]
+name = "rmsv"
+version = "0.1.0"
+description = "Recursive Milestone Self-Verification for LLM agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pysmt>=0.9",
+    "pydantic>=2.0",
+    "structlog>=24.0",
+    "transformers>=4.40",
+    "torch>=2.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.12",
+]
+
+[project.optional-dependencies]
+dev = ["pre-commit", "black", "ruff"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
